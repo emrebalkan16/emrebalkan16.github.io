@@ -83,6 +83,7 @@ header p,article p:not(.tags),#ses p,.clip p,#gorseller>p{text-align:justify;hyp
 .row{margin:26px 0 8px}.row:last-of-type{margin-bottom:0}
 .strip.wheel{scroll-snap-type:none}
 #gorseller :focus-visible{outline-color:#81ecd3}
+@media(max-width:440px){#gorseller{padding:17px}#gorseller>h2{font-size:26px}#gorseller>p{font-size:15px}}
 .rh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:10px}
 .rh h3{margin:0;font-size:22px}.rh p{margin:3px 0 0;color:#9fc3cd;font-size:15px}
 .scs{display:flex;gap:8px;flex:none}
@@ -94,10 +95,10 @@ header p,article p:not(.tags),#ses p,.clip p,#gorseller>p{text-align:justify;hyp
 .th:hover img{transform:scale(1.04)}
 @media(max-width:600px){.th{height:140px}.scs{display:none}.rh h3{font-size:20px}}
 html:has(#lb[open]){overflow:hidden}
-#lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:rgba(4,9,14,.97);color:#eef6f8;color-scheme:dark}
+#lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#04090e;color:#eef6f8;color-scheme:dark}
 #lb::backdrop{background:rgba(0,0,0,.7)}
 #lb[open]{display:flex;flex-direction:column}
-#lb figure{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 76px 0}
+#lb figure{margin:0;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;padding:58px 76px 0}
 #lb img{max-width:100%;max-height:calc(100dvh - 200px);width:auto;height:auto;border-radius:8px;user-select:none}
 #lb figcaption{width:100%;max-width:900px;padding:12px 4px 20px}
 #lbTitle{font-weight:700;font-size:18px;margin:0}#lbInfo{color:#9fc3cd;font-size:14px;margin:2px 0 0;font-variant-numeric:tabular-nums}
@@ -107,6 +108,7 @@ html:has(#lb[open]){overflow:hidden}
 #lb .lbPrev{left:14px;top:calc(50% - 60px)}#lb .lbNext{right:14px;top:calc(50% - 60px)}#lb .lbClose{right:14px;top:10px;width:44px;height:44px;font-size:26px}
 #lb button:hover{border-color:#81ecd3}
 @media(max-width:600px){#lb figure{padding:60px 8px 0}#lb img{max-height:calc(100dvh - 230px)}#lb figcaption{padding:10px 14px 16px}#lb .lbPrev,#lb .lbNext{top:auto;bottom:14px;width:44px;height:44px;font-size:26px}#lb .lbPrev{left:auto;right:66px}}
+@media(max-width:600px){#lb figcaption{padding-bottom:80px}#lb details p{max-height:9em}}
 </style><nav><strong>Emre Balkan</strong><a href="#projeler">Projeler</a><a href="#ses">Ses örnekleri</a><a href="#video">Video</a><a href="#gorseller">Görseller</a><a href="https://github.com/Kelebek16">GitHub ↗</a><button type="button" id="theme" aria-label="Açık temaya geç" hidden>
 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></g>

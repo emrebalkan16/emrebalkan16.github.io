@@ -37,6 +37,18 @@
       next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4;
     };
     strip.addEventListener('scroll', sync, { passive: true });
+    let idle;
+    strip.addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const px = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? strip.clientWidth : 1);
+      const max = strip.scrollWidth - strip.clientWidth;
+      if ((px < 0 && strip.scrollLeft <= 0) || (px > 0 && strip.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      strip.classList.add('wheel');
+      strip.scrollLeft += px;
+      clearTimeout(idle);
+      idle = setTimeout(() => strip.classList.remove('wheel'), 250);
+    }, { passive: false });
     new ResizeObserver(sync).observe(strip);
     root.append(el('div', { class: 'row' }, [
       el('div', { class: 'rh' }, [
@@ -83,6 +95,15 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
   });
+  let wheelAt = 0;
+  box.addEventListener('wheel', e => {
+    if (e.target.closest('details')) return;
+    e.preventDefault();
+    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 4 || performance.now() - wheelAt < 320) return;
+    wheelAt = performance.now();
+    go(d > 0 ? 1 : -1);
+  }, { passive: false });
   let x0 = null, y0 = null;
   img.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   img.addEventListener('touchend', e => {
